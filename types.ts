@@ -4,6 +4,11 @@ export enum LogType {
   CLOCK_OUT = 'CLOCK_OUT'
 }
 
+export enum UserRole {
+  USER = 'USER',
+  ADMIN = 'ADMIN'
+}
+
 export interface GeoLocation {
   latitude: number;
   longitude: number;
@@ -12,6 +17,7 @@ export interface GeoLocation {
 
 export interface AttendanceLog {
   id: string;
+  userName: string;
   type: LogType;
   timestamp: number;
   location: GeoLocation;
@@ -25,4 +31,6 @@ export interface AppState {
   logs: AttendanceLog[];
   isLocationLoading: boolean;
   error: string | null;
+  userName: string;
+  role: UserRole;
 }

@@ -19,13 +19,15 @@ import {
 } from 'lucide-react';
 
 interface DashboardProps {
+  // Added userName to props to satisfy AttendanceLog interface requirements
+  userName: string;
   currentStatus: LogType | null;
   logs: AttendanceLog[];
   onAddLog: (log: AttendanceLog) => void;
   view: 'dashboard' | 'history';
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ currentStatus, logs, onAddLog, view }) => {
+const Dashboard: React.FC<DashboardProps> = ({ userName, currentStatus, logs, onAddLog, view }) => {
   const [showCamera, setShowCamera] = useState(false);
   const [pendingType, setPendingType] = useState<LogType | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -112,8 +114,10 @@ const Dashboard: React.FC<DashboardProps> = ({ currentStatus, logs, onAddLog, vi
       // AI Analysis
       const aiDescription = await analyzeVerificationPhoto(photoBase64);
 
+      // Added userName here to fix the missing property error on line 115
       const newLog: AttendanceLog = {
         id: Math.random().toString(36).substr(2, 9),
+        userName,
         type: pendingType!,
         timestamp: Date.now(),
         location: finalLocation,
