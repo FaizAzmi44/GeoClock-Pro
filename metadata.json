@@ -1,0 +1,8 @@
+{
+  "name": "GeoClock Pro",
+  "description": "A high-security attendance system with real-time GPS tracking, photo verification, and AI-powered activity insights.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
